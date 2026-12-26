@@ -33,6 +33,7 @@ javac -source 8 -target 8 -cp "$PLAT" -d "$PROJ_DIR/build/classes" @"$PROJ_DIR/b
 
 KEYSTORE="${KEYSTORE_PATH:-$HOME/.android/debug.keystore}"
 if [ ! -f "$KEYSTORE" ]; then
+  mkdir -p "$(dirname "$KEYSTORE")"
   keytool -genkey -v -keystore "$KEYSTORE" -storepass android \
     -alias androiddebugkey -keypass android -keyalg RSA \
     -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
